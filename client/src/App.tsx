@@ -5,12 +5,19 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
+// Pages
+import Dashboard from "@/pages/Dashboard";
+import Registration from "@/pages/Registration";
+import StudentList from "@/pages/StudentList";
+import StudentDetail from "@/pages/StudentDetail";
+
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Dashboard} />
+      <Route path="/inscription" component={Registration} />
+      <Route path="/etudiants" component={StudentList} />
+      <Route path="/etudiants/:id" component={StudentDetail} />
       <Route component={NotFound} />
     </Switch>
   );
