@@ -5,7 +5,7 @@ import { useCreateStudent, useFaculties } from "@/hooks/use-university";
 import { useLocation } from "wouter";
 import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
-import { Check, Loader2, Save, User, MapPin, School } from "lucide-react";
+import { Check, Loader2, Save, User, MapPin, School, GraduationCap } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
