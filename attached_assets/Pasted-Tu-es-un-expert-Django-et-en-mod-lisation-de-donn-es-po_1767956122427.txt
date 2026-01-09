@@ -1,0 +1,189 @@
+Tu es un expert Django et en modélisation de données pour les systèmes universitaires (LMD : Licence–Master–Doctorat).
+Aide-moi à créer une application Django pour la gestion de l’inscription des étudiants de l’UAC/Beni.
+
+Contexte fonctionnel :
+
+Université : UAC/Beni (RDC), système LMD.
+
+Cycles organisés : Licence, Master, Doctorat.
+
+Niveaux :
+
+Licence : L1, L2, L3
+
+Master : M1, M2
+
+Doctorat : D1, D2, D3 (ou niveau unique D si plus simple).
+
+Facultés et départements organisés :
+
+Science Économique et de Gestion
+
+Informatique appliquée à la gestion des entreprises
+
+Management Général
+
+Gestion Financière
+
+Économie de Développement
+
+Science Agronomique et de l’Environnement
+
+Chimie Industrie
+
+Phyto Technique
+
+Environnement
+
+Production Végétale
+
+Science et Technologie
+
+Architecture
+
+Génie Informatique
+
+Science Psychologique et Sociale
+
+Psychologie Clinique
+
+Science Humaine
+
+Médecine Humaine
+
+Objectif principal :
+Créer une application Django qui permet :
+
+d’enregistrer les étudiants via un formulaire d’inscription web,
+
+de visualiser la liste des étudiants inscrits,
+
+de mettre à jour leur niveau (passage au niveau supérieur) selon le système LMD.
+
+Champs obligatoires à prévoir pour l’étudiant :
+
+Identité :
+
+nom
+
+post_nom
+
+prenom
+
+sexe
+
+date_naissance
+
+lieu_naissance
+
+nationalite
+
+Coordonnées :
+
+adresse (ville/quartier)
+
+telephone
+
+email
+
+Scolarité antérieure :
+
+diplome_etat_obtenu (booléen ou choix oui/non)
+
+annee_obtention_diplome
+
+ecole_secondaire_origine
+
+Informations UAC/Beni :
+
+faculte (liste des facultés ci-dessus)
+
+departement (lié à la faculté, valeurs ci-dessus)
+
+cycle (Licence / Master / Doctorat)
+
+niveau (L1, L2, L3, M1, M2, D1, D2, D3)
+
+annee_academique (ex : 2025–2026)
+
+Validation :
+
+champ booléen acceptation_reglement (case à cocher « J’atteste l’exactitude des informations fournies et j’accepte le règlement »).
+
+Ce que je veux que tu génères :
+
+La structure d’un projet Django (nom du projet, nom de l’app d’inscription, fichiers importants).
+
+Le modèle Django Etudiant complet avec :
+
+Tous les champs listés ci-dessus.
+
+Des constantes FACULTE_CHOICES, CYCLE_CHOICES, NIVEAU_CHOICES adaptées à la réalité UAC/Beni.
+
+Une modélisation propre des facultés et départements (par exemple modèles Faculte et Departement avec ForeignKey, ou un système de choices structuré) en respectant les bonnes pratiques de modèles Django.
+​
+
+Un forms.py contenant un EtudiantForm (héritant de forms.ModelForm) configuré pour :
+
+afficher tous les champs nécessaires,
+
+rendre acceptation_reglement obligatoire,
+
+ajouter des validations de base (email valide, format d’année académique, etc.).
+​
+
+Un views.py avec :
+
+une vue pour afficher le formulaire d’inscription, valider les données et enregistrer l’étudiant en base,
+
+une vue de liste des étudiants (basée sur fonction ou ListView) qui récupère tous les étudiants,
+
+une vue de détail / mise à jour (fonction ou UpdateView) permettant de modifier au minimum le champ niveau d’un étudiant pour gérer le passage au niveau supérieur.
+
+Un urls.py (projet + app) pour exposer au minimum :
+
+/inscription/etudiant/ pour le formulaire d’inscription,
+
+/etudiants/ pour la liste des étudiants,
+
+/etudiants/<id>/ ou /etudiants/<pk>/ pour la page de détail / mise à jour du niveau.
+​
+
+Un template HTML (de préférence avec Bootstrap) pour :
+
+le formulaire d’inscription, avec les champs regroupés par sections (Identité, Coordonnées, Scolarité antérieure, Informations UAC/Beni, Validation),
+
+la liste des étudiants, sous forme de tableau (nom, faculté, département, cycle, niveau, année académique, date d’inscription, et un lien « Voir / Modifier niveau »).
+
+Un mécanisme clair pour passer un étudiant au niveau supérieur :
+
+soit un petit formulaire sur la page de détail permettant de choisir un nouveau niveau dans les NIVEAU_CHOICES,
+
+soit un bouton « Passer au niveau supérieur » qui calcule automatiquement le prochain niveau (L1→L2, L2→L3, etc.) et met à jour le champ niveau,
+
+gestion basique des cas limites (par exemple, L3 ou M2 peuvent être considérés comme fin de cycle).
+
+Un guide rapide (liste de commandes) pour :
+
+créer le projet Django,
+
+créer l’app,
+
+appliquer les migrations,
+
+créer un superuser si nécessaire,
+
+lancer le serveur de développement,
+
+tester le formulaire et la liste des étudiants dans le navigateur.
+
+Contraintes de qualité :
+
+Utiliser des noms de champs en snake_case cohérents.
+
+Respecter les bonnes pratiques Django (séparation modèles/vues/formulaires/templates, migrations, etc.).
+​
+
+Coder de manière claire et lisible, avec des commentaires là où c’est utile.
+
+Si possible, proposer une petite pagination de la liste des étudiants et un filtrage simple (par faculté, cycle ou niveau).
